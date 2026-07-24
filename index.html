@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zukko.gg | Til o'rganish platformasi</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --neon-blue: #0ea5e9;
+            --neon-purple: #a855f7;
+            --neon-green: #22c55e;
+            --neon-red: #ef4444;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Header dizayni */
+        header {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .xp-icon { color: #fbbf24; }
+        .streak-icon { color: #f97316; }
+
+        /* Asosiy konteyner */
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Sahifalar boshqaruvi */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Til tanlash sahifasi */
+        h2 {
+            margin: 20px 0;
+            text-align: center;
+            font-weight: 300;
+            color: var(--text-muted);
+        }
+
+        .lang-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .lang-card {
+            background: var(--card-bg);
+            padding: 30px 20px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .lang-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(14, 165, 233, 0.3);
+        }
+
+        .lang-flag {
+            font-size: 40px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .lang-name {
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        /* Test o'yin sahifasi */
+        .game-card {
+            background: var(--card-bg);
+            padding: 40px 20px;
+            border-radius: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        #word-display {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            padding: 18px;
+            border-radius: 15px;
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .option-btn:active {
+            transform: scale(0.98);
+        }
+
+        .option-btn.correct {
+            background: var(--neon-green) !important;
+            border-color: var(--neon-green);
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+            color: white;
+        }
+
+        .option-btn.wrong {
+            background: var(--neon-red) !important;
+            border-color: var(--neon-red);
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+            color: white;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+            transition: width 0.3s ease;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Zukko.gg</div>
+        <div class="stats">
+            <div class="stat-item">
+                <span class="xp-icon">⚡</span> <span id="xp-count">0</span> XP
+            </div>
+            <div class="stat-item">
+                <span class="streak-icon">🔥</span> <span id="streak-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Sahifa 1: Til tanlash -->
+        <div id="home-page" class="page active">
+            <h2>Qaysi tilni o'rganamiz?</h2>
+            <div class="lang-grid">
+                <div class="lang-card" onclick="startGame('en')">
+                    <span class="lang-flag">🇬🇧</span>
+                    <div class="lang-name">Ingliz tili</div>
+                </div>
+                <div class="lang-card" onclick="startGame('ko')">
+                    <span class="lang-flag">🇰🇷</span>
+                    <div class="lang-name">Kores tili</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sahifa 2: Test o'yini -->
+        <div id="game-page" class="page">
+            <button class="back-btn" onclick="goHome()">← Orqaga</button>
+            
+            <div class="progress-container">
+                <div id="progress-bar"></div>
+            </div>
+
+            <div class="game-card">
+                <div id="word-display">Apple</div>
+                <p style="color: var(--text-muted); font-size: 14px;">To'g'ri tarjimani tanlang:</p>
+            </div>
+
+            <div class="options-grid" id="options-container">
+                <!-- Tugmalar JS orqali qo'shiladi -->
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Ma'lumotlar bazasi
+        const wordsData = {
+            en: [
+                { q: "Apple", a: "Olma", o: ["Anor", "Uzum", "Olma", "Nok"] },
+                { q: "Book", a: "Kitob", o: ["Daftar", "Kitob", "Qalam", "O'chirg'ich"] },
+                { q: "Water", a: "Suv", o: ["Choy", "Suv", "Sut", "Sharbat"] },
+                { q: "Cloud", a: "Bulut", o: ["Yomg'ir", "Quyosh", "Bulut", "Yer"] },
+                { q: "School", a: "Maktab", o: ["Kasalxona", "Do'kon", "Maktab", "Bog'"] }
+            ],
+            ko: [
+                { q: "사과 (Sagwa)", a: "Olma", o: ["Nok", "Olma", "Banan", "Uzum"] },
+                { q: "책 (Chaek)", a: "Kitob", o: ["Kitob", "Qog'oz", "Ruchka", "Stol"] },
+                { q: "물 (Mul)", a: "Suv", o: ["Sharbat", "Suv", "Kofe", "Sut"] },
+                { q: "우유 (Uyu)", a: "Sut", o: ["Suv", "Sut", "Choy", "Yog'"] },
+                { q: "학교 (Hak-gyo)", a: "Maktab", o: ["Bozor", "Maktab", "Uy", "Idora"] }
+            ]
+        };
+
+        let currentLang = 'en';
+        let currentQuestionIndex = 0;
+        let xp = 0;
+        let streak = 0;
+        let canAnswer = true;
+
+        // Sahifalarni almashtirish
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // O'yinni boshlash
+        function startGame(lang) {
+            currentLang = lang;
+            currentQuestionIndex = 0;
+            canAnswer = true;
+            showPage('game-page');
+            loadQuestion();
+        }
+
+        // Savolni yuklash
+        function loadQuestion() {
+            canAnswer = true;
+            const data = wordsData[currentLang];
+            
+            if (currentQuestionIndex >= data.length) {
+                // O'yin tugaganda boshiga qaytarish (yoki natija sahifasi)
+                alert("Tabriklaymiz! Siz barcha savollarga javob berdingiz.");
+                goHome();
+                return;
+            }
+
+            const currentQ = data[currentQuestionIndex];
+            document.getElementById('word-display').innerText = currentQ.q;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            // Progress bar yangilash
+            const progress = (currentQuestionIndex / data.length) * 100;
+            document.getElementById('progress-bar').style.width = progress + "%";
+
+            currentQ.o.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(opt, currentQ.a, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        // Javobni tekshirish
+        function checkAnswer(selected, correct, btn) {
+            if (!canAnswer) return;
+            canAnswer = false;
+
+            if (selected === correct) {
+                btn.classList.add('correct');
+                xp += 10;
+                streak += 1;
+                updateStats();
+                
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    loadQuestion();
+                }, 1000);
+            } else {
+                btn.classList.add('wrong');
+                streak = 0; // Xato bo'lsa streak uziladi
+                updateStats();
+                
+                // To'g'ri javobni ko'rsatish
+                const buttons = document.querySelectorAll('.option-btn');
+                buttons.forEach(b => {
+                    if (b.innerText === correct) {
+                        b.classList.add('correct');
+                    }
+                });
+
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    loadQuestion();
+                }, 1500);
+            }
+        }
+
+        // Statisikani yangilash
+        function updateStats() {
+            document.getElementById('xp-count').innerText = xp;
+            document.getElementById('streak-count').innerText = streak;
+        }
+
+        // Uyga qaytish
+        function goHome() {
+            showPage('home-page');
+            document.getElementById('progress-bar').style.width = "0%";
+        }
+    </script>
+</body>
+</html>
