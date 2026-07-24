@@ -275,22 +275,31 @@
 
     <script>
         // Ma'lumotlar bazasi
-        const wordsData = {
-            en: [
-                { q: "Apple", a: "Olma", o: ["Anor", "Uzum", "Olma", "Nok"] },
-                { q: "Book", a: "Kitob", o: ["Daftar", "Kitob", "Qalam", "O'chirg'ich"] },
-                { q: "Water", a: "Suv", o: ["Choy", "Suv", "Sut", "Sharbat"] },
-                { q: "Cloud", a: "Bulut", o: ["Yomg'ir", "Quyosh", "Bulut", "Yer"] },
-                { q: "School", a: "Maktab", o: ["Kasalxona", "Do'kon", "Maktab", "Bog'"] }
-            ],
-            ko: [
-                { q: "사과 (Sagwa)", a: "Olma", o: ["Nok", "Olma", "Banan", "Uzum"] },
-                { q: "책 (Chaek)", a: "Kitob", o: ["Kitob", "Qog'oz", "Ruchka", "Stol"] },
-                { q: "물 (Mul)", a: "Suv", o: ["Sharbat", "Suv", "Kofe", "Sut"] },
-                { q: "우유 (Uyu)", a: "Sut", o: ["Suv", "Sut", "Choy", "Yog'"] },
-                { q: "학교 (Hak-gyo)", a: "Maktab", o: ["Bozor", "Maktab", "Uy", "Idora"] }
-            ]
-        };
+      
+      const wordsData = {
+        en: [
+          { q: "Apple", a: "Olma", o: ["Anor", "Uzum", "Olma", "Nok"] },
+          { q: "Book", a: "Kitob", o: ["Daftar", "Kitob", "Qalam", "O'chirgich"] },
+          { q: "Water", a: "Suv", o: ["Choy", "Suv", "Sut", "Sharbat"] },
+          { q: "Cloud", a: "Bulut", o: ["Yomg'ir", "Quyosh", "Bulut", "Yulduz"] },
+          { q: "School", a: "Maktab", o: ["Kasalxona", "Do'kon", "Maktab", "Park"] },
+          { q: "Friend", a: "Do'st", o: ["Dushman", "Do'st", "Qo'shni", "Talaba"] },
+          { q: "Family", a: "Oila", o: ["Oila", "Shahar", "Sinf", "Jamoa"] },
+          { q: "Sun", a: "Quyosh", o: ["Oystar", "Quyosh", "Bulut", "Havo"] },
+          { q: "Knowledge", a: "Bilm", o: ["Tajriba", "Bilm", "Fikr", "Xotira"] },
+          { q: "Adventure", a: "Sarguzasht", o: ["Sayohat", "Sarguzasht", "O'yin", "Tadbirlar"] }
+        ],
+        ko: [
+          { q: "사과 (Sagwa)", a: "Olma", o: ["Nok", "Olma", "Banan", "Uzum"] },
+          { q: "책 (Chaek)", a: "Kitob", o: ["Kitob", "Qog'oz", "Ruchka", "Daftar"] },
+          { q: "물 (Mul)", a: "Suv", o: ["Sharbat", "Suv", "Kofe", "Sut"] },
+          { q: "우유 (Uyu)", a: "Sut", o: ["Suv", "Sut", "Choy", "Yog'"] },
+          { q: "학교 (Hak-gyo)", a: "Maktab", o: ["Bozor", "Maktab", "Uy", "Kasalxona"] },
+          { q: "친구 (Chingu)", a: "Do'st", o: ["Do'st", "Aka", "Opa", "O'qituvchi"] },
+          { q: "태양 (Taeyang)", a: "Quyosh", o: ["Oystar", "Yulduz", "Quyosh", "Bulut"] },
+          { q: "집 (Jip)", a: "Uy", o: ["Bino", "Uy", "Xona", "Do'kon"] }
+        ]
+      };
 
         let currentLang = 'en';
         let currentQuestionIndex = 0;
